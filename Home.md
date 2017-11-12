@@ -79,7 +79,10 @@ INSERT INTO ${bucket} (KEY, VALUE)
 
 **Syntax** : Use [JSON Format](https://www.json.org). The format of the [design document](https://developer.couchbase.com/documentation/server/3.x/developer/dev-guide-3.0/doc-design-considerations.html) should include all the views defined in the design document, incorporating both the map and reduce functions for each named view.
 
+**Description** is used as a design document name.
+
 **Example** : 
+```V2__location.json```
 ```json
 {
    "views" : {
@@ -92,4 +95,4 @@ INSERT INTO ${bucket} (KEY, VALUE)
 
 #### 3. Documents
 Folder containing JSON Files with ```.json``` extension.
-Couchmove import all documents to Couchbase bucket, using file names (without .json extension) as document keys.
+Couchmove import all documents to Couchbase bucket, using ***file names*** (without .json extension) as document keys.
