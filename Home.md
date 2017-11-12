@@ -44,12 +44,14 @@ V2_1__all.json
 
 ### Change log types
 #### 1. n1ql scripts : 
-Format : Files with ```.n1ql```extension
-Syntax : 
+**Format** : Files with ```.n1ql```extension
+
+**Syntax** : 
 * Single or multi-line statements
 * Placeholder replacement : it looks for Ant-style placeholders like ```${placeholder}```. For now, it only support injecting bucket name in n1ql scripts with ```${bucket}``` placeholder
 * Single ```--```, or Multi-line ```/* */``` comments spanning complete lines
-Example : 
+
+**Example** : 
 ```V1__Create_Index.n1ql```
 ``` sql
 /* Single line comment */
@@ -73,5 +75,21 @@ INSERT INTO ${bucket} (KEY, VALUE)
 ```
 
 #### 2. Design Documents :
-Format : Files with ```.json```extension
-Syntax :  
+**Format** : Files with ```.json```extension
+
+**Syntax** : Use [JSON Format](https://www.json.org). The format of the [design document](https://developer.couchbase.com/documentation/server/3.x/developer/dev-guide-3.0/doc-design-considerations.html) should include all the views defined in the design document, incorporating both the map and reduce functions for each named view.
+
+**Example** : 
+```json
+{
+   "views" : {
+      "byloc" : {
+         "map" : "function (doc, meta) {\n  if (meta.type == \"json\") {\n    emit(doc.city, doc.sales);\n  } else {\n    emit([\"blob\"]);\n  }\n}"
+      }
+   }
+}
+```
+
+#### 3. Documents
+Folder containing JSON Files with ```.json``` extension.
+Couchmove import all documents to Couchbase bucket, using file names (without .json extension) as document keys.
