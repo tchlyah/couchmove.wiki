@@ -40,8 +40,8 @@ Examples :
 V1__Create_index.n1ql
 V1.1__insert_clients
 V2_1__all.json
-V3__clients.fts
-V3.1__update-client.eventings
+V3__client.fts
+V3.1__update-client.eventing
 ```
 
 ### Change log types
@@ -101,11 +101,11 @@ Couchmove import all documents to Couchbase bucket, using ***file names*** (with
 
 #### 4. Full Text Search indexes
 
-**Format** : Files with ```.fts```extension
+**Format** : Files with ```.fts``` extension
 
 **Syntax** : Use [JSON Format](https://www.json.org). The format of the FTS index should respect [FTS Index Definition](https://docs.couchbase.com/server/current/rest-api/rest-fts-indexing.html#index-definition).
 
-**Description** is used as an index name.
+**Description** is used as index name.
 
 **Example** : 
 ```V3__client.fts```
@@ -149,4 +149,48 @@ Couchmove import all documents to Couchbase bucket, using ***file names*** (with
     "uuid": "",
     "name": "category"
 }
+```
+
+#### 4. Full Text Search indexes
+
+**Format** : Files with ```.eventing``` extension
+
+**Syntax** : Use [JSON Format](https://www.json.org). The format of the FTS index should respect [FTS Index Definition](https://docs.couchbase.com/server/current/rest-api/rest-fts-indexing.html#index-definition).
+
+**Description** is used as a description.
+
+**Example** : 
+```V3.1__update-client.eventing```
+```json
+[
+    {
+        "appcode": "function OnUpdate(doc, meta) {\n    log(\"Doc created/updated\", meta.id);\n}",
+        "depcfg": {
+            "source_bucket": "${bucket}",
+            "source_scope": "_default",
+            "source_collection": "_default",
+            "metadata_bucket": "${bucket}",
+            "metadata_scope": "${scope}",
+            "metadata_collection": "eventing"
+        },
+        "version": "evt-7.0.3-7031-ee",
+        "enforce_schema": false,
+        "appname": "update-client",
+        "settings": {
+            "cluster_stats": null,
+            "dcp_stream_boundary": "everything",
+            "deployment_status": false,
+            "description": "",
+            "execution_timeout": 60,
+            "language_compatibility": "6.6.2",
+            "log_level": "INFO",
+            "n1ql_consistency": "none",
+            "num_timer_partitions": 128,
+            "processing_status": false,
+            "timer_context_size": 1024,
+            "user_prefix": "eventing",
+            "worker_count": 1
+        }
+    }
+]
 ```
