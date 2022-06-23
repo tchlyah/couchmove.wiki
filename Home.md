@@ -5,12 +5,12 @@ With Maven
 <dependency>
     <groupId>com.github.differentway</groupId>
     <artifactId>couchmove</artifactId>
-    <version>1.0.1</version>
+    <version>3.3</version>
 </dependency>
 ```
 With Gradle
 ```gradle
-compile 'com.github.differentway:couchmove:1.0.1'
+compile 'com.github.differentway:couchmove:3.3'
 ```
 ## Usage
 All you need to do is to instantiate a Couchmove Object with some configuration. Iy you use Spring, you can instantiate it as a bean. Don't forget to run ```migrate()``` method to start migration process.
@@ -25,7 +25,7 @@ public Couchmove couchmove(Bucket bucket) {
 ```
 
 ## Creating change logs
-Couchmove is widely inspired from the simplicity of [Flyway](http://flywaydb.org), the only difference is that you can import documents, design documents, or execute n1ql requests, depending on the change log format (file or folder) and extension (.n1ql, .json).
+Couchmove is widely inspired from the simplicity of [Flyway](http://flywaydb.org), the only difference is that you can import documents, design documents, execute n1ql requests, create FTS index, or eventing function, depending on the change log format (file or folder) and extension (.n1ql, .json, .fts, .eventing).
 
 ### Naming
 In order to be picked by the class path scanner, the migrations must follow a naming pattern : 
@@ -33,13 +33,15 @@ In order to be picked by the class path scanner, the migrations must follow a na
 * **version** : Each versioned migration must have a **unique version**, composed by one or more numeric parts, separated by a dot ```.``` or an underscore ```_```
 * **separator** : two underscores ```__```
 * **description** : Underscore ```_``` or spaces ``` ``` separate the words. Underscores are replaced by spaces at runtime
-* **suffix** : ```.n1ql``` and ```.json``` for files, or none for folders
+* **suffix** : ```.n1ql```, ```.json```, ```.fts```, ```.eventing``` for files, or none for folders
 
 Examples : 
 ```
 V1__Create_index.n1ql
 V1.1__insert_clients
 V2_1__all.json
+V3__clients.fts
+V3.1__update-client.eventings
 ```
 
 ### Change log types
@@ -96,3 +98,55 @@ INSERT INTO ${bucket} (KEY, VALUE)
 #### 3. Documents
 Folder containing JSON Files with ```.json``` extension.
 Couchmove import all documents to Couchbase bucket, using ***file names*** (without .json extension) as document keys.
+
+#### 4. Full Text Search indexes
+
+**Format** : Files with ```.fts```extension
+
+**Syntax** : Use [JSON Format](https://www.json.org). The format of the FTS index should respect [FTS Index Definition](https://docs.couchbase.com/server/current/rest-api/rest-fts-indexing.html#index-definition).
+
+**Description** is used as an index name.
+
+**Example** : 
+```V3__client.fts```
+```json
+{
+    "type": "fulltext-index",
+    "params": {
+        "doc_config": {
+            "docid_prefix_delim": "",
+            "docid_regexp": "",
+            "mode": "scope.collection.type_field",
+            "type_field": "type"
+        },
+        "mapping": {
+            "analysis": {},
+            "default_analyzer": "standard",
+            "default_datetime_parser": "dateTimeOptional",
+            "default_field": "_all",
+            "default_mapping": {
+                "dynamic": true,
+                "enabled": false
+            },
+            "default_type": "_default",
+            "docvalues_dynamic": false,
+            "index_dynamic": true,
+            "store_dynamic": false,
+            "types": {
+                "${scope}.client.client": {
+                    "dynamic": true,
+                    "enabled": true
+                }
+            }
+        },
+        "store": {
+            "indexType": "scorch",
+            "segmentVersion": 15
+        }
+    },
+    "sourceType": "couchbase",
+    "sourceName": "${bucket}",
+    "uuid": "",
+    "name": "category"
+}
+```
