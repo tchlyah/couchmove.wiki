@@ -103,7 +103,7 @@ Couchmove import all documents to Couchbase bucket, using ***file names*** (with
 
 **Format** : Files with ```.fts``` extension
 
-**Syntax** : Use [JSON Format](https://www.json.org). The format of the FTS index should respect [FTS Index Definition](https://docs.couchbase.com/server/current/rest-api/rest-fts-indexing.html#index-definition).
+**Syntax** : Use [JSON Format](https://www.json.org). The format of the FTS index should respect [FTS Index Definition](https://docs.couchbase.com/server/current/rest-api/rest-fts-indexing.html#index-definition): `PUT /api/index/{indexName}`.
 
 **Description** is used as index name.
 
@@ -151,11 +151,11 @@ Couchmove import all documents to Couchbase bucket, using ***file names*** (with
 }
 ```
 
-#### 4. Full Text Search indexes
+#### 5. Eventing functions
 
 **Format** : Files with ```.eventing``` extension
 
-**Syntax** : Use [JSON Format](https://www.json.org). The format of the FTS index should respect [FTS Index Definition](https://docs.couchbase.com/server/current/rest-api/rest-fts-indexing.html#index-definition).
+**Syntax** : Use [JSON Format](https://www.json.org). The format should respect [Eventing REST API](https://docs.couchbase.com/server/current/eventing/eventing-api.html): `POST /api/v1/functions/` 
 
 **Description** is used as a description.
 
